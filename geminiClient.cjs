@@ -7,23 +7,24 @@ console.log('GEMINI_API_KEY status:', process.env.GEMINI_API_KEY ? 'exists' : 'm
 const apiKey = process.env.GEMINI_API_KEY;
 
 if (!apiKey) {
-  console.error("GEMINI_API_KEY is missing in .env.local");
+  console.error("❌ Missing GEMINI_API_KEY in .env.local");
   module.exports.gemini = null;
 } else {
   try {
     const genAI = new GoogleGenerativeAI(apiKey);
+    // ✅ 최신 모델로 변경
     const model = genAI.getGenerativeModel({ 
-      model: "gemini-pro",
+      model: "gemini-1.5-pro-latest",
       generationConfig: {
         temperature: 0.7,
         maxOutputTokens: 2048,
       },
     });
 
-    console.log('Gemini model initialized successfully');
+    console.log('✅ Gemini model initialized successfully with gemini-1.5-pro-latest');
     module.exports.gemini = model;
   } catch (error) {
-    console.error("Failed to initialize Gemini:", error);
+    console.error("❌ Failed to initialize Gemini:", error);
     module.exports.gemini = null;
   }
 }

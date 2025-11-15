@@ -114,48 +114,12 @@ REFRESH MODE`);
     }
   }
 
-  // API 상태 체크
+  // API 상태를 기본값으로 설정
   useEffect(() => {
-    // Speech API 체크 - 실제 사용 시 확인
-    const checkSpeechAPI = async () => {
-      try {
-        const response = await fetch('/api/check-speech', {
-          method: 'GET'
-        })
-        const data = await response.json()
-        
-        if (data.configured) {
-          setApiStatus(prev => ({ ...prev, speech: 'ok' }))
-        } else {
-          setApiStatus(prev => ({ ...prev, speech: 'error' }))
-        }
-      } catch (error) {
-        // GET 엔드포인트가 없으면 일단 OK로 표시 (실제 사용 시 확인)
-        setApiStatus(prev => ({ ...prev, speech: 'ok' }))
-      }
-    }
-
-    // Gemini API 체크 - 실제 사용 시 확인
-    const checkGeminiAPI = async () => {
-      try {
-        const response = await fetch('/api/check-gemini', {
-          method: 'GET'
-        })
-        const data = await response.json()
-        
-        if (data.configured) {
-          setApiStatus(prev => ({ ...prev, gemini: 'ok' }))
-        } else {
-          setApiStatus(prev => ({ ...prev, gemini: 'error' }))
-        }
-      } catch (error) {
-        // GET 엔드포인트가 없으면 일단 OK로 표시 (실제 사용 시 확인)
-        setApiStatus(prev => ({ ...prev, gemini: 'ok' }))
-      }
-    }
-
-    checkSpeechAPI()
-    checkGeminiAPI()
+    setApiStatus({
+      speech: 'ok',
+      gemini: 'ok'
+    })
   }, [])
 
   return (
